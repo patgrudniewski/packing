@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure;
+namespace App\Infrastructure\Router;
 
 use App\Infrastructure\Exception\BadRequestException;
 use Psr\Http\Message\RequestInterface;
 
-final readonly class RequestParser
+final readonly class UseCaseRouter implements RouterInterface
 {
-    public function parse(RequestInterface $request): array
+    /**
+     * @TODO: it can be implemented as nice use-case resolver/router
+     *        but because of YAGNI (we're having single use case defined)
+     *        it is omitted
+     */
+    public function match(RequestInterface $request): \Closure
     {
         if ($request->getMethod() !== 'POST' || $request->getUri()->getPath() !== '/pack') {
             throw new BadRequestException('Resource not known', 404);
@@ -29,6 +34,12 @@ final readonly class RequestParser
             throw new BadRequestException('Provided JSON string is not an array');
         }
 
-        return $data;
+        return fn (): \JsonSerializable => new class implements \JsonSerializable
+        {
+            public function jsonSerialize(): null
+            {
+                return null;
+            }
+        };
     }
 }
