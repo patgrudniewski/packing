@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Router;
 
+use App\Application\UseCase\CalculateSmallestPossiblePackageUseCaseInterface;
 use App\Infrastructure\Exception\BadRequestException;
 use App\Infrastructure\Model\Factory\ProductCollectionFactory;
 use Psr\Http\Message\RequestInterface;
@@ -15,11 +16,11 @@ use Psr\Http\Message\RequestInterface;
  */
 final readonly class UseCaseRouter implements RouterInterface
 {
-    /**
-     * @TODO: it can be implemented as nice use-case resolver/router
-     *        but because of YAGNI (we're having single use case defined)
-     *        it is omitted
-     */
+    public function __construct(
+        private CalculateSmallestPossiblePackageUseCaseInterface $useCase,
+    ) {
+    }
+
     public function match(RequestInterface $request): \Closure
     {
         if ($request->getMethod() !== 'POST' || $request->getUri()->getPath() !== '/pack') {
@@ -42,12 +43,7 @@ final readonly class UseCaseRouter implements RouterInterface
 
         $collection = ProductCollectionFactory::fromArray($data);
 
-        return fn (): \JsonSerializable => new class implements \JsonSerializable
-        {
-            public function jsonSerialize(): null
-            {
-                return null;
-            }
-        };
+        // @TODO: should it return ID of the box, or dimensions?
+        return fn (): \JsonSerializable => $this->useCase->handle($collection);
     }
 }
