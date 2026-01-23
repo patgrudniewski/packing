@@ -22,8 +22,10 @@ final readonly class Application
             $handler = $this->router->match($request);
 
             return new Response(body: json_encode($handler()));
-        } catch (BadRequestException $e) {
-            return new Response($e->getCode(), body: json_encode(['error' => $e->getMessage()]));
+        } catch (BadRequestException $exception) {
+            return new Response($exception->getCode(), body: json_encode(['error' => $exception->getMessage()]));
+        } catch (\UnexpectedValueException|\InvalidArgumentException $exception) {
+            return new Response(400, body: json_encode(['error' => $exception->getMessage()]));
         }
     }
 
