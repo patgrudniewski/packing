@@ -30,15 +30,15 @@ final class BoxSizeCalculatorTest extends TestCase
         ];
 
         $productWeight = $faker->randomFloat(min: 10);
-        $maxBoxWeight = $faker->randomFloat(max: $productWeight - 1);
+        $maxBoxWeight = $faker->randomFloat(min: 1, max: $productWeight - 1);
 
         yield 'sum of products weights is greater than greatest box max weight' => [
             new ArrayCollection(
                 [
                     new Product(
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Dimension($faker->randomFloat(max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
                         new Weight($productWeight),
                     ),
                 ],
@@ -56,16 +56,16 @@ final class BoxSizeCalculatorTest extends TestCase
         ];
 
         $productDimension = $faker->randomFloat(min: 10);
-        $boxDimension = $faker->randomFloat(max: $productDimension - 1);
+        $boxDimension = $faker->randomFloat(min: 1, max: $productDimension - 1);
 
         yield 'sum of products width is greater than greatest box width' => [
             new ArrayCollection(
                 [
                     new Product(
                         new Dimension($productDimension),
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Weight($faker->randomFloat(max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Weight($faker->randomFloat(min: 1, max: 10)),
                     ),
                 ],
             ),
@@ -82,16 +82,16 @@ final class BoxSizeCalculatorTest extends TestCase
         ];
 
         $productDimension = $faker->randomFloat(min: 10);
-        $boxDimension = $faker->randomFloat(max: $productDimension - 1);
+        $boxDimension = $faker->randomFloat(min: 1, max: $productDimension - 1);
 
         yield 'sum of products height is greater than greatest box height' => [
             new ArrayCollection(
                 [
                     new Product(
-                        new Dimension($faker->randomFloat(max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
                         new Dimension($productDimension),
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Weight($faker->randomFloat(max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Weight($faker->randomFloat(min: 1, max: 10)),
                     ),
                 ],
             ),
@@ -108,16 +108,16 @@ final class BoxSizeCalculatorTest extends TestCase
         ];
 
         $productDimension = $faker->randomFloat(min: 10);
-        $boxDimension = $faker->randomFloat(max: $productDimension - 1);
+        $boxDimension = $faker->randomFloat(min: 1, max: $productDimension - 1);
 
         yield 'sum of products length is greater than greatest box length' => [
             new ArrayCollection(
                 [
                     new Product(
-                        new Dimension($faker->randomFloat(max: 10)),
-                        new Dimension($faker->randomFloat(max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
+                        new Dimension($faker->randomFloat(min: 1, max: 10)),
                         new Dimension($productDimension),
-                        new Weight($faker->randomFloat(max: 10)),
+                        new Weight($faker->randomFloat(min: 1, max: 10)),
                     ),
                 ],
             ),
@@ -147,10 +147,10 @@ final class BoxSizeCalculatorTest extends TestCase
             new ArrayCollection(
                 [
                     new Product(
-                        new Dimension($faker->randomFloat(max: $width - 1)),
-                        new Dimension($faker->randomFloat(max: $height - 1)),
-                        new Dimension($faker->randomFloat(max: $length - 1)),
-                        new Weight($faker->randomFloat(max: $maxWeight - 1)),
+                        new Dimension($faker->randomFloat(min: 1, max: $width - 1)),
+                        new Dimension($faker->randomFloat(min: 1, max: $height - 1)),
+                        new Dimension($faker->randomFloat(min: 1, max: $length - 1)),
+                        new Weight($faker->randomFloat(min: 1, max: $maxWeight - 1)),
                     ),
                 ],
             ),

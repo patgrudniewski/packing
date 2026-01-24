@@ -181,10 +181,10 @@ final class UseCaseRequestMatcherTest extends TestCase
 
         return json_encode(
             [
-                $faker->randomFloat(1),
-                $faker->randomFloat(1),
-                $faker->randomFloat(1),
-                $faker->randomFloat(1),
+                $faker->randomFloat(min: 1),
+                $faker->randomFloat(min: 1),
+                $faker->randomFloat(min: 1),
+                $faker->randomFloat(min: 1),
             ],
         );
     }

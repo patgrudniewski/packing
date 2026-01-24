@@ -32,8 +32,8 @@ final class BinPackingBoxSizeCalculatorTest extends TestCase
                     'bins_packed' => [
                         [
                             'bin_data' => [
-                                'h' => $faker->randomFloat(1),
-                                'd' => $faker->randomFloat(1),
+                                'h' => $faker->randomFloat(min: 1),
+                                'd' => $faker->randomFloat(min: 1),
                             ],
                         ],
                     ],
@@ -46,8 +46,8 @@ final class BinPackingBoxSizeCalculatorTest extends TestCase
                     'bins_packed' => [
                         [
                             'bin_data' => [
-                                'w' => $faker->randomFloat(1),
-                                'd' => $faker->randomFloat(1),
+                                'w' => $faker->randomFloat(min: 1),
+                                'd' => $faker->randomFloat(min: 1),
                             ],
                         ],
                     ],
@@ -60,8 +60,8 @@ final class BinPackingBoxSizeCalculatorTest extends TestCase
                     'bins_packed' => [
                         [
                             'bin_data' => [
-                                'w' => $faker->randomFloat(1),
-                                'h' => $faker->randomFloat(1),
+                                'w' => $faker->randomFloat(min: 1),
+                                'h' => $faker->randomFloat(min: 1),
                             ],
                         ],
                     ],
@@ -74,9 +74,9 @@ final class BinPackingBoxSizeCalculatorTest extends TestCase
     {
         $faker = Factory::create();
 
-        $width = $faker->randomFloat(1);
-        $height = $faker->randomFloat(1);
-        $length = $faker->randomFloat(1);
+        $width = $faker->randomFloat(min: 1);
+        $height = $faker->randomFloat(min: 1);
+        $length = $faker->randomFloat(min: 1);
 
         yield [
             [
