@@ -6,7 +6,7 @@ namespace App\Infrastructure\Router;
 
 use Psr\Http\Message\RequestInterface;
 
-interface RouterInterface
+interface RequestMatcherInterface
 {
     /**
      * @return \Closure(): \JsonSerializable

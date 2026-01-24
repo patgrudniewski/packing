@@ -10,11 +10,11 @@ use App\Infrastructure\Model\Factory\ProductCollectionFactory;
 use Psr\Http\Message\RequestInterface;
 
 /**
- * @TODO: it can be implemented as nice use-case resolver/router
+ * @TODO: it can be implemented as matcher handling multiple types of use cases
  *        but because of YAGNI (we're having single use case defined)
  *        it is omitted
  */
-final readonly class UseCaseRouter implements RouterInterface
+final readonly class UseCaseRequestMatcher implements RequestMatcherInterface
 {
     public function __construct(
         private CalculateSmallestPossiblePackageUseCaseInterface $useCase,
@@ -41,9 +41,15 @@ final readonly class UseCaseRouter implements RouterInterface
             throw new BadRequestException('Provided JSON string is not an array');
         }
 
+        /**
+         * @TODO: request to use case parameters conversion
+         *        should be done by separate service,
+         *        but due to existential types problem
+         *        there is no sense in spending time solving the problem
+         *        when only one type of input is being handled by the app
+         */
         $collection = ProductCollectionFactory::fromArray($data);
 
-        // @TODO: should it return ID of the box, or dimensions?
         return fn (): \JsonSerializable => $this->useCase->handle($collection);
     }
 }
