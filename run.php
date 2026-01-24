@@ -1,9 +1,11 @@
 <?php
 
 use App\Infrastructure\Application;
+use App\Infrastructure\Calculator\BinPackingBoxSizeCalculator;
 use App\Infrastructure\Router\UseCaseRequestMatcher;
 use App\Infrastructure\UseCase\CalculateSmallestPossiblePackageUseCase;
 use Doctrine\ORM\EntityManager;
+use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Message;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Uri;
@@ -15,7 +17,14 @@ $request = new Request('POST', new Uri('http://localhost/pack'), ['Content-Type'
 
 $application = new Application(
     new UseCaseRequestMatcher(
-        new CalculateSmallestPossiblePackageUseCase(),
+        new CalculateSmallestPossiblePackageUseCase(
+            new BinPackingBoxSizeCalculator(
+                new Client(['base_uri' => 'https://global-api.3dbinpacking.com']),
+                $_ENV['BIN_PACKING_USERNAME'] ?? throw new Exception('Username for 3DBinPackaging not defined'),
+                $_ENV['BIN_PACKING_API_KEY'] ?? throw new Exception('API key for 3DBinPackaging'),
+            ),
+            $entityManager,
+        ),
     ),
 );
 $response = $application->run($request);

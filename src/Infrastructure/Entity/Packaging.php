@@ -13,30 +13,20 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class Packaging
 {
-
     #[ORM\Id]
     #[ORM\Column(type: Types::INTEGER)]
     #[ORM\GeneratedValue]
-    private ?int $id = null;
+    public private(set) ?int $id = null;
 
-    #[ORM\Column(type: Types::FLOAT)]
-    private float $width;
-
-    #[ORM\Column(type: Types::FLOAT)]
-    private float $height;
-
-    #[ORM\Column(type: Types::FLOAT)]
-    private float $length;
-
-    #[ORM\Column(type: Types::FLOAT)]
-    private float $maxWeight;
-
-    public function __construct(float $width, float $height, float $length, float $maxWeight)
-    {
-        $this->width = $width;
-        $this->height = $height;
-        $this->length = $length;
-        $this->maxWeight = $maxWeight;
+    public function __construct(
+        #[ORM\Column(type: Types::FLOAT)]
+        public private(set) float $width,
+        #[ORM\Column(type: Types::FLOAT)]
+        public private(set) float $height,
+        #[ORM\Column(type: Types::FLOAT)]
+        public private(set) float $length,
+        #[ORM\Column(type: Types::FLOAT)]
+        public private(set) float $maxWeight,
+    ) {
     }
-
 }

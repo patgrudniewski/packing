@@ -26,6 +26,8 @@ final readonly class Application
             return new Response($exception->getCode(), body: json_encode(['error' => $exception->getMessage()]));
         } catch (\UnexpectedValueException|\InvalidArgumentException $exception) {
             return new Response(400, body: json_encode(['error' => $exception->getMessage()]));
+        } catch (\Throwable) {
+            return new Response(500, body: json_encode(['error' => 'Unhandled exception']));
         }
     }
 

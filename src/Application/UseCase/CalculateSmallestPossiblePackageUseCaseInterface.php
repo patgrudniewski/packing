@@ -9,5 +9,5 @@ use Doctrine\Common\Collections\Collection;
 
 interface CalculateSmallestPossiblePackageUseCaseInterface
 {
-    public function handle(Collection $productCollection): Package;
+    public function handle(Collection $products): Package;
 }

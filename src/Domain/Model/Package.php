@@ -17,6 +17,10 @@ final readonly class Package implements \JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [];
+        return [
+            $this->width->value,
+            $this->height->value,
+            $this->length->value,
+        ];
     }
 }
